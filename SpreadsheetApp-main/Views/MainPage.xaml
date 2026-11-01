@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SpreadsheetApp.Views.MainPage"
+             Title="Електронні таблиці">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="10" RowSpacing="8">
+        <FlexLayout Grid.Row="0" Wrap="Wrap" AlignItems="Center">
+            <Button Text="+ Рядок" Clicked="OnAddRowClicked" Margin="0,0,6,6" />
+            <Button Text="− Рядок" Clicked="OnRemoveRowClicked" Margin="0,0,6,6" />
+            <Button Text="+ Стовпчик" Clicked="OnAddColumnClicked" Margin="0,0,6,6" />
+            <Button Text="− Стовпчик" Clicked="OnRemoveColumnClicked" Margin="0,0,14,6" />
+            <Button Text="Зберегти" Clicked="OnSaveLocalClicked" Margin="0,0,6,6" />
+            <Button Text="Відкрити" Clicked="OnOpenLocalClicked" Margin="0,0,14,6" />
+            <Button Text="Drive: зберегти" Clicked="OnSaveDriveClicked" Margin="0,0,6,6" />
+            <Button Text="Drive: відкрити" Clicked="OnOpenDriveClicked" Margin="0,0,14,6" />
+            <Button Text="Допомога" Clicked="OnHelpClicked" Margin="0,0,0,6" />
+        </FlexLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="70, *" ColumnSpacing="8">
+            <Label x:Name="CellNameLabel" Grid.Column="0" Text="A1" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            <Entry x:Name="FormulaEntry" Grid.Column="1"
+                   Placeholder="Вираз, напр. =A1 + 2 * (B1 mod 3)"
+                   TextChanged="OnFormulaTextChanged" Completed="OnFormulaCompleted" />
+        </Grid>
+
+        <ScrollView Grid.Row="2" Orientation="Both">
+            <Grid x:Name="TableGrid" ColumnSpacing="1" RowSpacing="1"
+                  HorizontalOptions="Start" VerticalOptions="Start" />
+        </ScrollView>
+
+        <Label x:Name="StatusLabel" Grid.Row="3" Text="Готово до роботи" TextColor="Gray" />
+    </Grid>
+</ContentPage>
